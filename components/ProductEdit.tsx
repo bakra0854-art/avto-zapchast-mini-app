@@ -71,7 +71,7 @@ export function ProductEdit({ p }: { p: Product | null }) {
 
         <Field label="Nomi (o'zbekcha)" maxLength={150} value={f.name_uz} onChange={set('name_uz')} />
         <Field label="Nomi (ruscha)" hint="bo'sh bo'lsa, o'zbekchasi chiqadi" maxLength={150} value={f.name_ru} onChange={set('name_ru')} />
-        <Field label="Narxi, so'm" inputMode="numeric" maxLength={15} placeholder="185000" value={f.price} onChange={set('price')} />
+        <Field label="Narxi, som" inputMode="numeric" maxLength={15} placeholder="1500" value={f.price} onChange={set('price')} />
         <Field label="Kategoriya">{(id) => (
           <select id={id} value={f.category} onChange={set('category')}>{CATEGORIES.map((c) => <option key={c} value={c}>{CAT_NAMES[c].uz}</option>)}</select>
         )}</Field>

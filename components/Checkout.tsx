@@ -69,7 +69,7 @@ export function Checkout() {
       <div className="pad form">
         <h2>{t.contact}</h2>
         <Field label={t.name} autoComplete="name" maxLength={100} value={f.name} onChange={set('name')} error={fieldErr('name')} />
-        <Field label={t.phone} type="tel" autoComplete="tel" maxLength={30} placeholder="+998 90 123 45 67" value={f.phone} onChange={set('phone')} error={fieldErr('phone')} />
+        <Field label={t.phone} type="tel" autoComplete="tel" maxLength={30} placeholder="+996 555 12 34 56" value={f.phone} onChange={set('phone')} error={fieldErr('phone')} />
         {tg()?.isVersionAtLeast('6.9') && !f.phone && (
           <button type="button" className="link" onClick={async () => { const p = await requestPhone(); if (p) set('phone')({ target: { value: p.startsWith('+') ? p : `+${p}` } }) }}><Icon n="phone" size={18} />{t.useTgPhone}</button>
         )}
@@ -131,7 +131,7 @@ export function Done({ o }: { o: PlacedOrder }) {
       {card ? (
         <section className="paycard">
           <small>{t.transferTo}</small>
-          <p className="num">{card.replace(/(\d{4})(?=\d)/g, '$1 ')}</p>
+          <p className="num">{card.length === 16 ? card.replace(/(\d{4})(?=\d)/g, '$1 ') : `+${card.replace(/^(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 ')}`}</p>
           {settings.card_holder && <p>{settings.card_holder}</p>}
           <button className="btn soft sm" onClick={async () => {
             try { await navigator.clipboard.writeText(card); toast(t.copied) } catch { toast(card) }

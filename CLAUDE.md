@@ -4,6 +4,7 @@ Bitta do'kon uchun avto ehtiyot qismlar ilovasi. Loyiha egasi dasturchi emas: ja
 
 ## Loyiha
 
+- **Do'kon O'sh shahrida (Qirg'iziston):** narxlar qirg'iz somida (KGS, butun son), telefonlar `+996`, o'tkazma karta yoki telefon raqamiga (masalan, MBank).
 - **Vercel loyiha nomi:** `avto-zapchast-mini-app`
 - Next.js (App Router), React, Postgres (Vercel'dagi Neon). Alohida CSS yoki UI kutubxonasi yo'q.
 - `app/api`: server; `components`: ekranlar; `lib`: baza, autentifikatsiya, tarjimalar (`lib/i18n.ts`: o'zbek va rus).

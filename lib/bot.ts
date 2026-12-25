@@ -3,7 +3,7 @@ import { q } from './db'
 import type { Order } from './types'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const sum = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} so'm`
+const sum = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} som`
 
 async function call(method: string, payload: BodyInit, headers?: HeadersInit) {
   try {
@@ -29,7 +29,7 @@ export async function notifyOrder(id: number) {
     ...shown, '',
     `Yetkazish: ${o.delivery === null ? 'kelishiladi' : o.delivery ? sum(o.delivery) : 'bepul'}`,
     `<b>Jami: ${sum(o.total)}</b>`,
-    `To'lov: ${o.payment === 'cash' ? 'naqd' : "karta o'tkazma"}`, '',
+    `To'lov: ${o.payment === 'cash' ? 'naqd' : "pul o'tkazmasi"}`, '',
     `Mijoz: ${esc(o.customer_name)}${o.username ? ` (@${esc(o.username)})` : ''}`,
     `Telefon: ${esc(o.phone)}`,
     `Manzil: ${esc(o.address)}`,

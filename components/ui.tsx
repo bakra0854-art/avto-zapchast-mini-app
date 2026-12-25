@@ -28,9 +28,9 @@ export function Photo({ p, i = 0 }: { p: Pick<Product, 'images' | 'category'>; i
 export function Plate({ car, year }: { car: CarModel; year: number }) {
   return (
     <span className="plate">
+      <i aria-hidden>KG</i>
       <b>{year}</b>
       <span>{car.model}</span>
-      <i aria-hidden><u /><u /><u /></i>
     </span>
   )
 }

@@ -80,7 +80,7 @@ function OrderCard({ o, move }: { o: Order; move(o: Order, s: OrderStatus): void
       <dl className="specs">
         <div><dt>Jami</dt><dd><b>{price(o.total, 'uz')}</b></dd></div>
         <div><dt>Yetkazish</dt><dd>{o.delivery === null ? 'Kelishiladi' : o.delivery ? price(o.delivery, 'uz') : 'Bepul'}</dd></div>
-        <div><dt>To'lov</dt><dd>{o.payment === 'cash' ? 'Naqd' : o.has_receipt ? "Karta, chek bor" : "Karta, chek yo'q"}</dd></div>
+        <div><dt>To'lov</dt><dd>{o.payment === 'cash' ? 'Naqd' : o.has_receipt ? "O'tkazma, chek bor" : "O'tkazma, chek yo'q"}</dd></div>
         <div><dt>Mijoz</dt><dd>{o.customer_name}{o.username && <> (<a href={`https://t.me/${o.username}`} target="_blank" rel="noreferrer">@{o.username}</a>)</>}</dd></div>
         <div><dt>Telefon</dt><dd><a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a></dd></div>
         <div><dt>Manzil</dt><dd>{o.address}{o.lat !== null && <> <a href={`https://maps.google.com/?q=${o.lat},${o.lng}`} target="_blank" rel="noreferrer">Xaritada</a></>}</dd></div>
@@ -161,14 +161,14 @@ function SettingsForm() {
       <form className="pad form" onSubmit={submit}>
         <h2>Do'kon</h2>
         <Field label="Do'kon nomi" maxLength={60} value={f.shop_name} onChange={set('shop_name')} />
-        <Field label="Telefon" type="tel" maxLength={30} placeholder="+998 90 123 45 67" value={f.phone} onChange={set('phone')} />
+        <Field label="Telefon" type="tel" maxLength={30} placeholder="+996 555 12 34 56" value={f.phone} onChange={set('phone')} />
         <Field label="Telegram" hint="mijozlar yozishi uchun" maxLength={40} placeholder="@dokonim" value={f.telegram} onChange={set('telegram')} />
-        <Field label="Yetkazish hududi" maxLength={60} placeholder="Toshkent shahri" value={f.city} onChange={set('city')} />
+        <Field label="Yetkazish hududi" maxLength={60} placeholder="O'sh shahri" value={f.city} onChange={set('city')} />
         <Field label="Ish vaqti" maxLength={60} placeholder="Har kuni 9:00–19:00" value={f.hours} onChange={set('hours')} />
-        <Field label="Yetkazish narxi, so'm" hint="bo'sh: kelishiladi, 0: bepul" inputMode="numeric" value={f.delivery_price} onChange={set('delivery_price')} />
-        <h2>Karta orqali to'lov</h2>
-        <Field label="Karta raqami" hint="bo'sh bo'lsa, faqat naqd" inputMode="numeric" maxLength={25} placeholder="8600 0000 0000 0000" value={f.card_number} onChange={set('card_number')} />
-        <Field label="Karta egasi" maxLength={60} value={f.card_holder} onChange={set('card_holder')} />
+        <Field label="Yetkazish narxi, som" hint="bo'sh: kelishiladi, 0: bepul" inputMode="numeric" value={f.delivery_price} onChange={set('delivery_price')} />
+        <h2>Pul o'tkazmasi</h2>
+        <Field label="Karta yoki telefon raqami" hint="bo'sh bo'lsa, faqat naqd" inputMode="numeric" maxLength={25} placeholder="+996 555 12 34 56" value={f.card_number} onChange={set('card_number')} />
+        <Field label="Bank va qabul qiluvchi" maxLength={60} placeholder="MBank, Ali V." value={f.card_holder} onChange={set('card_holder')} />
         {err && <p className="ferr" role="alert">{err}</p>}
         <button className="btn" disabled={busy}>{busy ? 'Saqlanmoqda…' : 'Saqlash'}</button>
       </form>

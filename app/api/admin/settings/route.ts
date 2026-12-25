@@ -6,7 +6,7 @@ export const PUT = route(async (req) => {
   requireAdmin(req)
   const b = await body(req)
   const card = str(b.card_number, 30).replace(/\D/g, '')
-  if (card && card.length !== 16) throw new ApiError(400, 'invalid_card')
+  if (card && !/^(\d{16}|996\d{9})$/.test(card)) throw new ApiError(400, 'invalid_card')
   const telegram = str(b.telegram, 40).replace(/^(https?:\/\/)?(t\.me\/)?@?/, '')
   if (telegram && !/^\w{4,32}$/.test(telegram)) throw new ApiError(400, 'invalid_telegram')
   const data = {
