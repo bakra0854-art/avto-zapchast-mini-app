@@ -1,51 +1,51 @@
 import type { Category, Lang, OrderStatus } from './types'
 
 const uz = {
-  shop: "Do'kon", cart: 'Savat', info: "Ma'lumot", admin: 'Admin',
-  search: 'Zapchast nomi yoki artikuli', clear: 'Tozalash', back: 'Orqaga', close: 'Yopish',
-  pickCar: 'Mashinangizni tanlang', pickCarHint: 'Faqat unga mos zapchastlar chiqadi', myCar: 'Mening mashinam', change: "O'zgartirish",
-  removeCar: 'Mashinani olib tashlash', brand: 'Marka', model: 'Model', year: 'Yil', allBrands: 'Markani tanlang', pickModel: 'Modelni tanlang', pickYear: 'Yilini tanlang',
-  findCar: 'Model nomi', noCar: "Bunday model topilmadi. Do'kon bilan bog'laning.",
-  categories: 'Kategoriyalar', allParts: 'Barcha zapchastlar', partsFor: (c: string) => `${c} uchun zapchastlar`, all: 'Hammasi',
-  nothing: 'Hech narsa topilmadi', nothingHint: "Boshqa so'z bilan qidiring yoki filtrni olib tashlang.", resetFilters: 'Filtrlarni tozalash',
-  noProducts: "Hozircha mahsulot yo'q", noProductsHint: "Tez orada qo'shiladi.",
-  add: "Savatga qo'shish", inCart: 'Savatda', goCart: "Savatga o'tish", out: 'Sotuvda yo\'q', less: 'Kamaytirish', more: "Ko'paytirish",
-  fits: (c: string) => `${c} ga mos`, notFits: (c: string) => `${c} ga mos emas`, universal: 'Barcha mashinalarga mos', checkFit: 'Mosligini bilish uchun mashinangizni tanlang',
-  fitsList: 'Mos mashinalar', maker: 'Ishlab chiqaruvchi', sku: 'Artikul', about: 'Tavsif', yearsAll: 'barcha yillar',
-  emptyCart: "Savat bo'sh", emptyCartHint: "Kerakli zapchastni tanlab, savatga qo'shing.", toShop: "Do'konga o'tish",
-  goods: 'Mahsulotlar', delivery: 'Yetkazib berish', free: 'Bepul', negotiable: 'Kelishiladi', total: 'Jami',
-  toCheckout: 'Rasmiylashtirish', checkout: 'Buyurtma berish', unavailableItem: "Sotuvda yo'q, savatdan olib tashlang",
-  remove: 'Olib tashlash', contact: "Aloqa ma'lumotlari", name: 'Ismingiz', phone: 'Telefon raqam', useTgPhone: 'Telegramdagi raqamimni olish',
-  address: 'Yetkazish manzili', addressPh: "Mahalla, ko'cha, uy, mo'ljal", sendLocation: "Joylashuvni qo'shish", locationAdded: "Joylashuv qo'shildi", locationFail: "Joylashuv olinmadi. Manzilni yozib qoldiring.",
-  comment: 'Izoh', optional: 'ixtiyoriy', payment: "To'lov usuli", cash: 'Naqd', cashHint: 'Kuryerga yetkazilganda', card: "Pul o'tkazmasi", cardHint: "Rekvizit buyurtmadan keyin chiqadi",
-  place: 'Buyurtma berish', placing: 'Yuborilmoqda',
-  placed: 'Buyurtma qabul qilindi', placedHint: "Tez orada siz bilan bog'lanamiz.",
-  transferTo: "Shu raqamga o'tkazing", copy: 'Nusxalash', copied: 'Nusxalandi', sendReceipt: 'Chekni yuborish', receiptHint: "O'tkazgandan keyin chek rasmini yuboring.", receiptSent: 'Chek yuborildi', receiptPending: (n: number) => `№${n} buyurtma to'lov chekini kutmoqda`, pay: "To'lash",
-  deliveryExtra: "Yetkazib berish narxi alohida kelishiladi.", sending: 'Yuborilmoqda', continueShopping: 'Xaridni davom ettirish',
-  callUs: "Qo'ng'iroq qilish", writeUs: 'Telegramda yozish', city: 'Yetkazish hududi', hours: 'Ish vaqti', language: 'Til', noInfo: "Do'kon hali aloqa ma'lumotlarini kiritmagan.",
-  retry: 'Qayta urinish', loadFail: "Ma'lumot yuklanmadi", loadFailHint: 'Internet aloqasini tekshiring.', loading: 'Yuklanmoqda',
+  shop: 'Дўкон', cart: 'Сават', info: 'Маълумот', admin: 'Админ',
+  search: 'Запчаст номи ёки артикули', clear: 'Тозалаш', back: 'Орқага',
+  pickCar: 'Машинангизни танланг', pickCarHint: 'Фақат унга мос запчастлар чиқади', myCar: 'Менинг машинам', change: 'Ўзгартириш',
+  removeCar: 'Машинани олиб ташлаш', pickYear: 'Йилини танланг',
+  findCar: 'Модель номи', noCar: 'Бундай модель топилмади. Дўкон билан боғланинг.',
+  categories: 'Категориялар', allParts: 'Барча запчастлар', partsFor: (c: string) => `${c} учун запчастлар`, all: 'Ҳаммаси',
+  nothing: 'Ҳеч нарса топилмади', nothingHint: 'Бошқа сўз билан қидиринг ёки фильтрни олиб ташланг.', resetFilters: 'Фильтрларни тозалаш',
+  noProducts: 'Ҳозирча маҳсулот йўқ', noProductsHint: 'Тез орада қўшилади.',
+  add: 'Саватга қўшиш', goCart: 'Саватга ўтиш', out: 'Сотувда йўқ', less: 'Камайтириш', more: 'Кўпайтириш',
+  fits: (c: string) => `${c} га мос`, notFits: (c: string) => `${c} га мос эмас`, universal: 'Барча машиналарга мос', checkFit: 'Мослигини билиш учун машинангизни танланг',
+  fitsList: 'Мос машиналар', maker: 'Ишлаб чиқарувчи', sku: 'Артикул', about: 'Тавсиф', yearsAll: 'барча йиллар',
+  emptyCart: 'Сават бўш', emptyCartHint: 'Керакли запчастни танлаб, саватга қўшинг.', toShop: 'Дўконга ўтиш',
+  goods: 'Маҳсулотлар', delivery: 'Етказиб бериш', free: 'Бепул', negotiable: 'Келишилади', total: 'Жами',
+  toCheckout: 'Расмийлаштириш', checkout: 'Буюртма бериш', unavailableItem: 'Сотувда йўқ, саватдан олиб ташланг',
+  remove: 'Олиб ташлаш', contact: 'Алоқа маълумотлари', name: 'Исмингиз', phone: 'Телефон рақам', useTgPhone: 'Телеграмдаги рақамимни олиш',
+  address: 'Етказиш манзили', addressPh: 'Маҳалла, кўча, уй, мўлжал', sendLocation: 'Жойлашувни қўшиш', locationAdded: 'Жойлашув қўшилди', locationFail: 'Жойлашув олинмади. Манзилни ёзиб қолдиринг.',
+  comment: 'Изоҳ', optional: 'ихтиёрий', payment: 'Тўлов усули', cash: 'Нақд', cashHint: 'Курьерга етказилганда', card: 'Пул ўтказмаси', cardHint: 'Реквизит буюртмадан кейин чиқади',
+  place: 'Буюртма бериш', placing: 'Юборилмоқда',
+  placed: 'Буюртма қабул қилинди', placedHint: 'Тез орада сиз билан боғланамиз.',
+  transferTo: 'Шу рақамга ўтказинг', copy: 'Нусхалаш', copied: 'Нусхаланди', sendReceipt: 'Чекни юбориш', receiptHint: 'Ўтказгандан кейин чек расмини юборинг.', receiptSent: 'Чек юборилди', receiptPending: (n: number) => `№${n} буюртма тўлов чекини кутмоқда`,
+  deliveryExtra: 'Етказиб бериш нархи алоҳида келишилади.', sending: 'Юборилмоқда', continueShopping: 'Харидни давом эттириш',
+  callUs: 'Қўнғироқ қилиш', writeUs: 'Телеграмда ёзиш', city: 'Етказиш ҳудуди', hours: 'Иш вақти', language: 'Тил', noInfo: 'Дўкон ҳали алоқа маълумотларини киритмаган.',
+  retry: 'Қайта уриниш', loadFail: 'Маълумот юкланмади', loadFailHint: 'Интернет алоқасини текширинг.', loading: 'Юкланмоқда',
   err: {
-    unauthorized: "Buyurtma berish uchun ilovani Telegram bot orqali oching. Telegramda bo'lsangiz, ilovani yopib qayta oching.",
-    not_configured: "Buyurtma qabul qilish hali sozlanmagan. Do'kon bilan bog'laning.",
-    required_name: 'Ismingizni yozing.', required_phone: 'Telefon raqamingizni yozing.', invalid_phone: "Telefon raqam to'liq emas. Masalan: +996 555 12 34 56.",
-    required_address: 'Yetkazish manzilini yozing.', unavailable: "Savatdagi ba'zi mahsulotlar sotuvda qolmadi. Savatni tekshiring.",
-    price_changed: "Narx o'zgardi. Savatdagi yangi narxni tekshirib, qayta yuboring.", too_many: "Juda ko'p buyurtma yuborildi. 10 daqiqadan keyin urinib ko'ring.",
-    no_card: "Pul o'tkazmasi hozir ishlamayapti. Naqd to'lovni tanlang.", image_too_big: 'Rasm hajmi juda katta. Boshqa rasm tanlang.', bad_image: "Bu faylni ochib bo'lmadi. JPG yoki PNG rasm tanlang.",
-    network: "Internet aloqasi yo'q. Tekshirib, qayta urinib ko'ring.", other: "Xatolik yuz berdi. Qayta urinib ko'ring.",
+    unauthorized: 'Буюртма бериш учун иловани Телеграм бот орқали очинг. Телеграмда бўлсангиз, иловани ёпиб қайта очинг.',
+    not_configured: 'Буюртма қабул қилиш ҳали созланмаган. Дўкон билан боғланинг.',
+    required_name: 'Исмингизни ёзинг.', required_phone: 'Телефон рақамингизни ёзинг.', invalid_phone: 'Телефон рақам тўлиқ эмас. Масалан: +996 555 12 34 56.',
+    required_address: 'Етказиш манзилини ёзинг.', unavailable: 'Саватдаги баъзи маҳсулотлар сотувда қолмади. Саватни текширинг.',
+    price_changed: 'Нарх ўзгарди. Саватдаги янги нархни текшириб, қайта юборинг.', too_many: 'Жуда кўп буюртма юборилди. 10 дақиқадан кейин уриниб кўринг.',
+    no_card: 'Пул ўтказмаси ҳозир ишламаяпти. Нақд тўловни танланг.', image_too_big: 'Расм ҳажми жуда катта. Бошқа расм танланг.', bad_image: 'Бу файлни очиб бўлмади. JPG ёки PNG расм танланг.',
+    network: 'Интернет алоқаси йўқ. Текшириб, қайта уриниб кўринг.', other: 'Хатолик юз берди. Қайта уриниб кўринг.',
   } as Record<string, string>,
 }
 type Dict = typeof uz
 
 const ru: Dict = {
   shop: 'Магазин', cart: 'Корзина', info: 'Инфо', admin: 'Админ',
-  search: 'Название или артикул', clear: 'Очистить', back: 'Назад', close: 'Закрыть',
+  search: 'Название или артикул', clear: 'Очистить', back: 'Назад',
   pickCar: 'Выберите машину', pickCarHint: 'Покажем только подходящие запчасти', myCar: 'Моя машина', change: 'Изменить',
-  removeCar: 'Убрать машину', brand: 'Марка', model: 'Модель', year: 'Год', allBrands: 'Выберите марку', pickModel: 'Выберите модель', pickYear: 'Выберите год',
+  removeCar: 'Убрать машину', pickYear: 'Выберите год',
   findCar: 'Название модели', noCar: 'Такой модели нет. Свяжитесь с магазином.',
   categories: 'Категории', allParts: 'Все запчасти', partsFor: (c) => `Запчасти для ${c}`, all: 'Все',
   nothing: 'Ничего не найдено', nothingHint: 'Попробуйте другой запрос или сбросьте фильтры.', resetFilters: 'Сбросить фильтры',
   noProducts: 'Товаров пока нет', noProductsHint: 'Скоро появятся.',
-  add: 'В корзину', inCart: 'В корзине', goCart: 'Перейти в корзину', out: 'Нет в наличии', less: 'Меньше', more: 'Больше',
+  add: 'В корзину', goCart: 'Перейти в корзину', out: 'Нет в наличии', less: 'Меньше', more: 'Больше',
   fits: (c) => `Подходит для ${c}`, notFits: (c) => `Не подходит для ${c}`, universal: 'Подходит для всех машин', checkFit: 'Выберите машину, чтобы проверить совместимость',
   fitsList: 'Подходит для', maker: 'Производитель', sku: 'Артикул', about: 'Описание', yearsAll: 'все годы',
   emptyCart: 'Корзина пуста', emptyCartHint: 'Выберите запчасть и добавьте её в корзину.', toShop: 'В магазин',
@@ -56,7 +56,7 @@ const ru: Dict = {
   comment: 'Комментарий', optional: 'необязательно', payment: 'Способ оплаты', cash: 'Наличные', cashHint: 'Курьеру при получении', card: 'Перевод', cardHint: 'Реквизиты появятся после заказа',
   place: 'Заказать', placing: 'Отправляем',
   placed: 'Заказ принят', placedHint: 'Скоро свяжемся с вами.',
-  transferTo: 'Переведите на этот номер', copy: 'Скопировать', copied: 'Скопировано', sendReceipt: 'Отправить чек', receiptHint: 'После перевода отправьте фото чека.', receiptSent: 'Чек отправлен', receiptPending: (n) => `Заказ №${n} ждёт чек об оплате`, pay: 'Оплатить',
+  transferTo: 'Переведите на этот номер', copy: 'Скопировать', copied: 'Скопировано', sendReceipt: 'Отправить чек', receiptHint: 'После перевода отправьте фото чека.', receiptSent: 'Чек отправлен', receiptPending: (n) => `Заказ №${n} ждёт чек об оплате`,
   deliveryExtra: 'Стоимость доставки согласуем отдельно.', sending: 'Отправляем', continueShopping: 'Продолжить покупки',
   callUs: 'Позвонить', writeUs: 'Написать в Telegram', city: 'Зона доставки', hours: 'Время работы', language: 'Язык', noInfo: 'Магазин ещё не указал контакты.',
   retry: 'Повторить', loadFail: 'Не удалось загрузить', loadFailHint: 'Проверьте подключение к интернету.', loading: 'Загрузка',
@@ -71,30 +71,68 @@ const ru: Dict = {
   },
 }
 
-export const dict: Record<Lang, Dict> = { uz, ru }
+const ky: Dict = {
+  shop: 'Дүкөн', cart: 'Себет', info: 'Маалымат', admin: 'Админ',
+  search: 'Запчасттын аты же артикулу', clear: 'Тазалоо', back: 'Артка',
+  pickCar: 'Унааңызды тандаңыз', pickCarHint: 'Ага туура келген запчасттар гана чыгат', myCar: 'Менин унаам', change: 'Өзгөртүү',
+  removeCar: 'Унааны алып салуу', pickYear: 'Жылын тандаңыз',
+  findCar: 'Моделдин аты', noCar: 'Мындай модель табылган жок. Дүкөнгө кайрылыңыз.',
+  categories: 'Категориялар', allParts: 'Бардык запчасттар', partsFor: (c) => `${c} үчүн запчасттар`, all: 'Баары',
+  nothing: 'Эч нерсе табылган жок', nothingHint: 'Башка сөз менен издеңиз же чыпканы алып салыңыз.', resetFilters: 'Чыпкаларды тазалоо',
+  noProducts: 'Азырынча товар жок', noProductsHint: 'Жакында кошулат.',
+  add: 'Себетке кошуу', goCart: 'Себетке өтүү', out: 'Сатыкта жок', less: 'Азайтуу', more: 'Көбөйтүү',
+  fits: (c) => `${c} үчүн туура келет`, notFits: (c) => `${c} үчүн туура келбейт`, universal: 'Бардык унааларга туура келет', checkFit: 'Туура келерин билүү үчүн унааңызды тандаңыз',
+  fitsList: 'Туура келген унаалар', maker: 'Өндүрүүчү', sku: 'Артикул', about: 'Сүрөттөмө', yearsAll: 'бардык жылдар',
+  emptyCart: 'Себет бош', emptyCartHint: 'Керектүү запчастты тандап, себетке кошуңуз.', toShop: 'Дүкөнгө өтүү',
+  goods: 'Товарлар', delivery: 'Жеткирүү', free: 'Акысыз', negotiable: 'Келишим боюнча', total: 'Жалпы',
+  toCheckout: 'Тариздөө', checkout: 'Буйрутма берүү', unavailableItem: 'Сатыкта жок, себеттен алып салыңыз',
+  remove: 'Алып салуу', contact: 'Байланыш маалыматы', name: 'Атыңыз', phone: 'Телефон номери', useTgPhone: 'Телеграмдагы номеримди алуу',
+  address: 'Жеткирүү дареги', addressPh: 'Район, көчө, үй, багыт', sendLocation: 'Жайгашкан жерди кошуу', locationAdded: 'Жайгашкан жер кошулду', locationFail: 'Жайгашкан жер алынган жок. Даректи жазып коюңуз.',
+  comment: 'Комментарий', optional: 'милдеттүү эмес', payment: 'Төлөм ыкмасы', cash: 'Накталай', cashHint: 'Курьерге, жеткиргенде', card: 'Акча которуу', cardHint: 'Реквизит буйрутмадан кийин чыгат',
+  place: 'Буйрутма берүү', placing: 'Жөнөтүлүүдө',
+  placed: 'Буйрутма кабыл алынды', placedHint: 'Жакында сиз менен байланышабыз.',
+  transferTo: 'Ушул номерге которуңуз', copy: 'Көчүрүү', copied: 'Көчүрүлдү', sendReceipt: 'Чекти жөнөтүү', receiptHint: 'Которгондон кийин чектин сүрөтүн жөнөтүңүз.', receiptSent: 'Чек жөнөтүлдү', receiptPending: (n) => `№${n} буйрутма төлөм чегин күтүүдө`,
+  deliveryExtra: 'Жеткирүү баасы өзүнчө макулдашылат.', sending: 'Жөнөтүлүүдө', continueShopping: 'Сатып алууну улантуу',
+  callUs: 'Чалуу', writeUs: 'Телеграмда жазуу', city: 'Жеткирүү аймагы', hours: 'Иш убактысы', language: 'Тил', noInfo: 'Дүкөн байланыш маалыматын азырынча киргизе элек.',
+  retry: 'Кайра аракет кылуу', loadFail: 'Маалымат жүктөлгөн жок', loadFailHint: 'Интернет байланышын текшериңиз.', loading: 'Жүктөлүүдө',
+  err: {
+    unauthorized: 'Буйрутма берүү үчүн колдонмону Телеграм бот аркылуу ачыңыз. Телеграмда болсоңуз, колдонмону жаап, кайра ачыңыз.',
+    not_configured: 'Буйрутма кабыл алуу азырынча жөндөлө элек. Дүкөнгө кайрылыңыз.',
+    required_name: 'Атыңызды жазыңыз.', required_phone: 'Телефон номериңизди жазыңыз.', invalid_phone: 'Телефон номери толук эмес. Мисалы: +996 555 12 34 56.',
+    required_address: 'Жеткирүү дарегин жазыңыз.', unavailable: 'Себеттеги кээ бир товарлар сатыкта калбай калды. Себетти текшериңиз.',
+    price_changed: 'Баа өзгөрдү. Себеттеги жаңы бааны текшерип, кайра жөнөтүңүз.', too_many: 'Өтө көп буйрутма жөнөтүлдү. 10 мүнөттөн кийин аракет кылыңыз.',
+    no_card: 'Акча которуу азыр иштебейт. Накталай төлөмдү тандаңыз.', image_too_big: 'Сүрөттүн көлөмү өтө чоң. Башка сүрөт тандаңыз.', bad_image: 'Бул файлды ачууга болбоду. JPG же PNG сүрөт тандаңыз.',
+    network: 'Интернет байланышы жок. Текшерип, кайра аракет кылыңыз.', other: 'Ката кетти. Кайра аракет кылыңыз.',
+  },
+}
+
+export const dict: Record<Lang, Dict> = { uz, ru, ky }
 export type { Dict }
+export const LANGS: { id: Lang; short: string; name: string; html: string }[] = [
+  { id: 'uz', short: 'ЎЗ', name: 'Ўзбекча', html: 'uz-Cyrl' },
+  { id: 'ky', short: 'КЫ', name: 'Кыргызча', html: 'ky' },
+  { id: 'ru', short: 'РУ', name: 'Русский', html: 'ru' },
+]
 
 export const CAT_NAMES: Record<Category, Record<Lang, string>> = {
-  engine: { uz: 'Dvigatel', ru: 'Двигатель' },
-  brakes: { uz: 'Tormoz', ru: 'Тормоза' },
-  suspension: { uz: 'Xodovoy', ru: 'Ходовая' },
-  electric: { uz: 'Elektrika', ru: 'Электрика' },
-  filters: { uz: 'Filtrlar', ru: 'Фильтры' },
-  oils: { uz: 'Moylar', ru: 'Масла' },
-  body: { uz: 'Kuzov', ru: 'Кузов' },
-  tires: { uz: 'Shinalar', ru: 'Шины' },
+  engine: { uz: 'Двигатель', ru: 'Двигатель', ky: 'Мотор' },
+  brakes: { uz: 'Тормоз', ru: 'Тормоза', ky: 'Тормоз' },
+  suspension: { uz: 'Ходовой', ru: 'Ходовая', ky: 'Ходовой' },
+  electric: { uz: 'Электрика', ru: 'Электрика', ky: 'Электрика' },
+  filters: { uz: 'Фильтрлар', ru: 'Фильтры', ky: 'Чыпкалар' },
+  oils: { uz: 'Мойлар', ru: 'Масла', ky: 'Майлар' },
+  body: { uz: 'Кузов', ru: 'Кузов', ky: 'Кузов' },
+  tires: { uz: 'Шиналар', ru: 'Шины', ky: 'Шиналар' },
 }
 
-/** Admin bo'limi faqat do'kon egasi uchun, shuning uchun u faqat o'zbekcha. */
-export const STATUS: Record<OrderStatus, string> = { new: 'Yangi', accepted: 'Qabul qilingan', done: 'Yetkazilgan', cancelled: 'Bekor qilingan' }
+/** Админ бўлими фақат дўкон эгаси учун, шунинг учун у фақат ўзбекча. */
+export const STATUS: Record<OrderStatus, string> = { new: 'Янги', accepted: 'Қабул қилинган', done: 'Етказилган', cancelled: 'Бекор қилинган' }
 export const ADMIN_ERR: Record<string, string> = {
-  required_name: "Nomini (o'zbekcha) yozing.", invalid_price: "Narxni raqam bilan yozing.", required_fits: "Kamida bitta mashina tanlang yoki «Barcha mashinalarga mos» ni yoqing.",
-  invalid_year: "Yil noto'g'ri. Masalan: 2015.", invalid_card: "Karta raqami (16 ta raqam) yoki telefon raqamini (+996 bilan) to'liq yozing.", invalid_telegram: "Telegram nomi noto'g'ri. Masalan: @dokonim.",
-  invalid_delivery: "Yetkazish narxini raqam bilan yozing.", car_exists: "Bu model ro'yxatda bor.", car_used: "Bu modelga bog'langan mahsulotlar bor. Avval ularni o'zgartiring.",
-  required_brand: 'Markani yozing.', required_model: 'Modelni yozing.', forbidden: "Bu bo'lim faqat admin uchun.", not_found: "Topilmadi. Sahifani yangilang.",
-  unauthorized: 'Sessiya tugadi. Ilovani yopib, qayta oching.',
+  required_name: 'Номини (ўзбекча) ёзинг.', invalid_price: 'Нархни рақам билан ёзинг.', required_fits: 'Камида битта машина танланг ёки «Барча машиналарга мос» ни ёқинг.',
+  invalid_year: 'Йил нотўғри. Масалан: 2015.', invalid_card: 'Карта рақами (16 та рақам) ёки телефон рақамини (+996 билан) тўлиқ ёзинг.', invalid_telegram: 'Телеграм номи нотўғри. Масалан: @dokonim.',
+  invalid_delivery: 'Етказиш нархини рақам билан ёзинг.', car_exists: 'Бу модель рўйхатда бор.', car_used: 'Бу моделга боғланган маҳсулотлар бор. Аввал уларни ўзгартиринг.',
+  required_brand: 'Маркани ёзинг.', required_model: 'Моделни ёзинг.', forbidden: 'Бу бўлим фақат админ учун.', not_found: 'Топилмади. Саҳифани янгиланг.',
+  unauthorized: 'Сессия тугади. Иловани ёпиб, қайта очинг.',
 }
 
-export function price(n: number, lang: Lang) {
-  return `${String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0${lang === 'uz' ? 'som' : 'сом'}`
-}
+export const price = (n: number) => `${String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0сом`

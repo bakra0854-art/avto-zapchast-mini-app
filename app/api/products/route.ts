@@ -1,10 +1,9 @@
 import { q } from '@/lib/db'
 import { route } from '@/lib/http'
 import { PRODUCT_COLS } from '@/lib/products'
+import { FOLD_FROM, FOLD_TO, searchForms } from '@/lib/translit'
 
 const PAGE = 20
-// Foydalanuvchi o' harfini turli apostroflar bilan yozadi, shuning uchun qidiruvda ular tashlab yuboriladi
-const APOS = "'ʻʼ‘’`"
 const num = (v: string | null) => (v && /^\d{1,9}$/.test(v) ? Number(v) : null)
 
 export const GET = route(async (req) => {
@@ -20,9 +19,9 @@ export const GET = route(async (req) => {
   if (s.get('cat')) where.push(`p.category = ${arg(s.get('cat'))}`)
   const words = (s.get('q') ?? '').toLowerCase().slice(0, 100).split(/\s+/).filter(Boolean).slice(0, 6)
   for (const w of words) {
-    const clean = [...w].filter((ch) => !APOS.includes(ch)).join('').replace(/[\\%_]/g, '\\$&')
-    if (clean)
-      where.push(`translate(lower(concat_ws(' ', p.name_uz, p.name_ru, p.maker, p.sku)), ${arg(APOS)}, '') LIKE ${arg(`%${clean}%`)}`)
+    const text = `translate(lower(concat_ws(' ', p.name_uz, p.name_ru, p.name_ky, p.maker, p.sku)), ${arg(FOLD_FROM)}, ${arg(FOLD_TO)})`
+    const forms = searchForms(w).map((f) => `${text} LIKE ${arg(`%${f.replace(/[\\%_]/g, '\\$&')}%`)}`)
+    if (forms.length) where.push(`(${forms.join(' OR ')})`)
   }
   const car = num(s.get('car'))
   if (car !== null) {

@@ -1,4 +1,5 @@
 'use client'
+import { LANGS } from '@/lib/i18n'
 import { tg } from '@/lib/tg'
 import { useApp } from './ctx'
 import { Icon } from './icons'
@@ -18,8 +19,8 @@ export function Info() {
       </div>
       <h2 className="sec">{t.language}</h2>
       <div className="radios inset" role="radiogroup" aria-label={t.language}>
-        {(['uz', 'ru'] as const).map((l) => (
-          <label key={l}><input type="radio" name="lang" checked={lang === l} onChange={() => setLang(l)} /><span><b>{l === 'uz' ? "O'zbekcha" : 'Русский'}</b></span></label>
+        {LANGS.map((l) => (
+          <label key={l.id}><input type="radio" name="lang" checked={lang === l.id} onChange={() => setLang(l.id)} /><span><b lang={l.html}>{l.name}</b></span></label>
         ))}
       </div>
     </>

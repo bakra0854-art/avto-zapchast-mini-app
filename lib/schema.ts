@@ -13,8 +13,8 @@ CREATE TABLE images (
 );
 CREATE TABLE products (
   id serial PRIMARY KEY, category text NOT NULL,
-  name_uz text NOT NULL, name_ru text NOT NULL DEFAULT '',
-  desc_uz text NOT NULL DEFAULT '', desc_ru text NOT NULL DEFAULT '',
+  name_uz text NOT NULL, name_ru text NOT NULL DEFAULT '', name_ky text NOT NULL DEFAULT '',
+  desc_uz text NOT NULL DEFAULT '', desc_ru text NOT NULL DEFAULT '', desc_ky text NOT NULL DEFAULT '',
   maker text NOT NULL DEFAULT '', sku text NOT NULL DEFAULT '',
   price bigint NOT NULL CHECK (price > 0),
   in_stock boolean NOT NULL DEFAULT true, universal boolean NOT NULL DEFAULT false,
@@ -61,30 +61,30 @@ const CARS: [string, string, number, number | null][] = [
   ['BYD', 'Song Plus', 2021, null], ['Lada', 'Niva', 1990, null], ['Lada', 'Granta', 2011, null],
 ]
 
-type Seed = [Category, string, string, number, string[] | null]
+type Seed = [Category, string, string, string, number, string[] | null]
 const PRODUCTS: Seed[] = [
-  ['brakes', 'Oldingi tormoz kolodkalari', 'Передние тормозные колодки', 1500, ['Camry', 'Corolla', 'RAV4']],
-  ['brakes', 'Oldingi tormoz diski', 'Передний тормозной диск', 2800, ['Camry', 'Highlander']],
-  ['brakes', 'Orqa tormoz kolodkalari', 'Задние тормозные колодки', 1200, ['Fit', 'Demio', 'Matiz']],
-  ['filters', 'Moy filtri', 'Масляный фильтр', 350, ['Camry', 'Corolla', 'Prius', 'Fit', 'Sonata']],
-  ['filters', 'Havo filtri', 'Воздушный фильтр', 450, ['Sonata', 'Elantra', 'K5']],
-  ['filters', 'Salon filtri', 'Салонный фильтр', 500, ['RAV4', 'CR-V', 'Tucson']],
-  ['engine', "Svecha to'plami, 4 dona", 'Комплект свечей, 4 шт.', 1400, ['Camry', 'RAV4', 'Fit', 'Accord']],
-  ['engine', "GRM tasmasi to'plami", 'Комплект ремня ГРМ', 3800, ['Forester', 'Outback', 'Passat']],
-  ['suspension', 'Oldingi amortizator', 'Передний амортизатор', 4500, ['Fit', 'Stepwgn', 'Odyssey']],
-  ['suspension', 'Orqa amortizator', 'Задний амортизатор', 3600, ['Golf', 'Passat']],
-  ['electric', 'Akkumulyator 60 Ah', 'Аккумулятор 60 Ач', 5500, null],
-  ['electric', 'Generator', 'Генератор', 9500, ['E-Class', 'C-Class']],
-  ['oils', 'Motor moyi 5W-30, 4 l', 'Моторное масло 5W-30, 4 л', 2600, null],
-  ['oils', 'Antifriz, 5 l', 'Антифриз, 5 л', 900, null],
-  ['body', 'Oldingi fara, chap', 'Передняя фара, левая', 8500, ['Camry']],
-  ['body', 'Yon oyna, o\'ng', 'Боковое зеркало, правое', 3200, ['Fit']],
-  ['tires', 'Yozgi shina 185/65 R15', 'Летняя шина 185/65 R15', 4800, ['Corolla', 'Prius', 'Elantra', 'Cobalt']],
-  ['tires', "Qotirma disk R15", 'Литой диск R15', 7000, ['Camry', 'Accord']],
+  ['brakes', 'Олдинги тормоз колодкалари', 'Передние тормозные колодки', 'Алдыңкы тормоз колодкалары', 1500, ['Camry', 'Corolla', 'RAV4']],
+  ['brakes', 'Олдинги тормоз диски', 'Передний тормозной диск', 'Алдыңкы тормоз диски', 2800, ['Camry', 'Highlander']],
+  ['brakes', 'Орқа тормоз колодкалари', 'Задние тормозные колодки', 'Арткы тормоз колодкалары', 1200, ['Fit', 'Demio', 'Matiz']],
+  ['filters', 'Мой фильтри', 'Масляный фильтр', 'Май чыпкасы', 350, ['Camry', 'Corolla', 'Prius', 'Fit', 'Sonata']],
+  ['filters', 'Ҳаво фильтри', 'Воздушный фильтр', 'Аба чыпкасы', 450, ['Sonata', 'Elantra', 'K5']],
+  ['filters', 'Салон фильтри', 'Салонный фильтр', 'Салон чыпкасы', 500, ['RAV4', 'CR-V', 'Tucson']],
+  ['engine', 'Свеча тўплами, 4 дона', 'Комплект свечей, 4 шт.', 'Шам топтому, 4 даана', 1400, ['Camry', 'RAV4', 'Fit', 'Accord']],
+  ['engine', 'ГРМ тасмаси тўплами', 'Комплект ремня ГРМ', 'ГРМ кайышынын топтому', 3800, ['Forester', 'Outback', 'Passat']],
+  ['suspension', 'Олдинги амортизатор', 'Передний амортизатор', 'Алдыңкы амортизатор', 4500, ['Fit', 'Stepwgn', 'Odyssey']],
+  ['suspension', 'Орқа амортизатор', 'Задний амортизатор', 'Арткы амортизатор', 3600, ['Golf', 'Passat']],
+  ['electric', 'Аккумулятор 60 Ач', 'Аккумулятор 60 Ач', 'Аккумулятор 60 Ач', 5500, null],
+  ['electric', 'Генератор', 'Генератор', 'Генератор', 9500, ['E-Class', 'C-Class']],
+  ['oils', 'Мотор мойи 5W-30, 4 л', 'Моторное масло 5W-30, 4 л', 'Мотор майы 5W-30, 4 л', 2600, null],
+  ['oils', 'Антифриз, 5 л', 'Антифриз, 5 л', 'Антифриз, 5 л', 900, null],
+  ['body', 'Олдинги фара, чап', 'Передняя фара, левая', 'Алдыңкы фара, сол', 8500, ['Camry']],
+  ['body', 'Ён ойна, ўнг', 'Боковое зеркало, правое', 'Каптал күзгү, оң', 3200, ['Fit']],
+  ['tires', 'Ёзги шина 185/65 R15', 'Летняя шина 185/65 R15', 'Жайкы шина 185/65 R15', 4800, ['Corolla', 'Prius', 'Elantra', 'Cobalt']],
+  ['tires', 'Қуйма диск R15', 'Литой диск R15', 'Куйма диск R15', 7000, ['Camry', 'Accord']],
 ]
 
 export async function seed(c: PoolClient) {
-  await c.query('INSERT INTO settings VALUES (1, $1)', [JSON.stringify({ shop_name: 'Avto Zapchast' })])
+  await c.query('INSERT INTO settings VALUES (1, $1)', [JSON.stringify({ shop_name: 'Авто Запчаст' })])
   const ids = new Map<string, number>()
   for (const [brand, model, from, to] of CARS) {
     const { rows } = await c.query(
@@ -93,12 +93,13 @@ export async function seed(c: PoolClient) {
     )
     ids.set(model, rows[0].id)
   }
-  for (const [i, [category, uz, ru, price, cars]] of PRODUCTS.entries()) {
+  for (const [i, [category, uz, ru, ky, price, cars]] of PRODUCTS.entries()) {
     const { rows } = await c.query(
-      `INSERT INTO products (category, name_uz, name_ru, desc_uz, desc_ru, sku, price, universal, is_sample)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,true) RETURNING id`,
-      [category, uz, ru, "Bu namunaviy mahsulot. Uni admin bo'limida tahrirlang yoki o'chiring.",
+      `INSERT INTO products (category, name_uz, name_ru, name_ky, desc_uz, desc_ru, desc_ky, sku, price, universal, is_sample)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true) RETURNING id`,
+      [category, uz, ru, ky, 'Бу намунавий маҳсулот. Уни админ бўлимида таҳрирланг ёки ўчиринг.',
         'Это пример товара. Измените или удалите его в разделе администратора.',
+        'Бул үлгү товар. Аны админ бөлүмүндө өзгөртүңүз же өчүрүңүз.',
         `NAMUNA-${String(i + 1).padStart(2, '0')}`, price, !cars],
     )
     for (const m of cars ?? [])

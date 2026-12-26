@@ -25,7 +25,7 @@ export function Cart() {
               {!p.in_stock ? <small className="bad">{t.unavailableItem}</small>
                 : fitsCar(p, car) === false && <small className="bad">{t.notFits(carName)}</small>}
               <div className="row">
-                <b>{price(p.price * cart[p.id], lang)}</b>
+                <b>{price(p.price * cart[p.id])}</b>
                 {p.in_stock
                   ? <Stepper id={p.id} />
                   : <button className="btn soft sm" onClick={() => setQty(p.id, 0)}><Icon n="trash" size={18} />{t.remove}</button>}

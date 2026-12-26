@@ -12,13 +12,13 @@ export const adminErr = (e: unknown) => {
   const c = e instanceof ClientError ? e.code : 'other'
   return ADMIN_ERR[c] ?? dict.uz.err[c] ?? dict.uz.err.other
 }
-const TABS = { orders: 'Buyurtmalar', products: 'Mahsulotlar', settings: 'Sozlamalar' }
+const TABS = { orders: 'Буюртмалар', products: 'Маҳсулотлар', settings: 'Созламалар' }
 
 export function Admin() {
   const [tab, setTab] = useState<keyof typeof TABS>('orders')
   return (
     <>
-      <header className="top"><h1>Admin</h1></header>
+      <header className="top"><h1>Админ</h1></header>
       <div className="seg" role="tablist">
         {(Object.keys(TABS) as (keyof typeof TABS)[]).map((k) => <button key={k} role="tab" aria-selected={k === tab} onClick={() => setTab(k)}>{TABS[k]}</button>)}
       </div>
@@ -45,7 +45,7 @@ function Orders() {
   useEffect(() => { load() }, [load])
 
   async function move(o: Order, to: OrderStatus) {
-    if (to === 'cancelled' && !(await confirmAsk(`№${o.id} buyurtma bekor qilinsinmi?`))) return
+    if (to === 'cancelled' && !(await confirmAsk(`№${o.id} буюртма бекор қилинсинми?`))) return
     try {
       await api(`admin/orders/${o.id}`, { method: 'PATCH', json: { status: to } })
       haptic.ok()
@@ -57,14 +57,14 @@ function Orders() {
   return (
     <>
       <div className="chips lone">
-        {([['new', 'Yangi'], ['accepted', 'Qabul qilingan'], ['done', 'Yetkazilgan'], ['cancelled', 'Bekor qilingan'], [null, 'Hammasi']] as [OrderStatus | null, string][])
+        {([['new', 'Янги'], ['accepted', 'Қабул қилинган'], ['done', 'Етказилган'], ['cancelled', 'Бекор қилинган'], [null, 'Ҳаммаси']] as [OrderStatus | null, string][])
           .map(([k, l]) => <button key={l} aria-pressed={k === status} onClick={() => setStatus(k)}>{l}</button>)}
       </div>
-      {err ? <Empty title={err} action="Qayta urinish" onAction={() => load()} />
+      {err ? <Empty title={err} action="Қайта уриниш" onAction={() => load()} />
         : !items ? <div className="pad" aria-busy><div className="sk w3" /><div className="sk w3" /></div>
-        : !items.length ? <Empty title="Buyurtma yo'q" hint="Yangi buyurtma tushsa, bot sizga xabar yuboradi." />
+        : !items.length ? <Empty title="Буюртма йўқ" hint="Янги буюртма тушса, бот сизга хабар юборади." />
         : items.map((o) => <OrderCard key={o.id} o={o} move={move} />)}
-      {more && <div className="pad"><button className="btn soft" onClick={() => load(items!.at(-1)!.id)}>Yana ko'rsatish</button></div>}
+      {more && <div className="pad"><button className="btn soft" onClick={() => load(items!.at(-1)!.id)}>Яна кўрсатиш</button></div>}
     </>
   )
 }
@@ -76,23 +76,23 @@ function OrderCard({ o, move }: { o: Order; move(o: Order, s: OrderStatus): void
   return (
     <article className="order">
       <header><b>№{o.id}</b><time>{new Date(o.created_at).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}</time><span className={`tag ${o.status === "new" || o.status === "done" ? `t-${o.status}` : ""}`}>{STATUS[o.status]}</span></header>
-      <ul>{o.items.map((i) => <li key={i.id}><span>{i.name}{i.sku && <small> {i.sku}</small>}</span><span>{i.qty} × {price(i.price, 'uz')}</span></li>)}</ul>
+      <ul>{o.items.map((i) => <li key={i.id}><span>{i.name}{i.sku && <small> {i.sku}</small>}</span><span>{i.qty} × {price(i.price)}</span></li>)}</ul>
       <dl className="specs">
-        <div><dt>Jami</dt><dd><b>{price(o.total, 'uz')}</b></dd></div>
-        <div><dt>Yetkazish</dt><dd>{o.delivery === null ? 'Kelishiladi' : o.delivery ? price(o.delivery, 'uz') : 'Bepul'}</dd></div>
-        <div><dt>To'lov</dt><dd>{o.payment === 'cash' ? 'Naqd' : o.has_receipt ? "O'tkazma, chek bor" : "O'tkazma, chek yo'q"}</dd></div>
-        <div><dt>Mijoz</dt><dd>{o.customer_name}{o.username && <> (<a href={`https://t.me/${o.username}`} target="_blank" rel="noreferrer">@{o.username}</a>)</>}</dd></div>
-        <div><dt>Telefon</dt><dd><a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a></dd></div>
-        <div><dt>Manzil</dt><dd>{o.address}{o.lat !== null && <> <a href={`https://maps.google.com/?q=${o.lat},${o.lng}`} target="_blank" rel="noreferrer">Xaritada</a></>}</dd></div>
-        {o.car && <div><dt>Mashina</dt><dd>{o.car}</dd></div>}
-        {o.comment && <div><dt>Izoh</dt><dd>{o.comment}</dd></div>}
+        <div><dt>Жами</dt><dd><b>{price(o.total)}</b></dd></div>
+        <div><dt>Етказиш</dt><dd>{o.delivery === null ? 'Келишилади' : o.delivery ? price(o.delivery) : 'Бепул'}</dd></div>
+        <div><dt>Тўлов</dt><dd>{o.payment === 'cash' ? 'Нақд' : o.has_receipt ? "Ўтказма, чек бор" : "Ўтказма, чек йўқ"}</dd></div>
+        <div><dt>Мижоз</dt><dd>{o.customer_name}{o.username && <> (<a href={`https://t.me/${o.username}`} target="_blank" rel="noreferrer">@{o.username}</a>)</>}</dd></div>
+        <div><dt>Телефон</dt><dd><a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a></dd></div>
+        <div><dt>Манзил</dt><dd>{o.address}{o.lat !== null && <> <a href={`https://maps.google.com/?q=${o.lat},${o.lng}`} target="_blank" rel="noreferrer">Харитада</a></>}</dd></div>
+        {o.car && <div><dt>Машина</dt><dd>{o.car}</dd></div>}
+        {o.comment && <div><dt>Изоҳ</dt><dd>{o.comment}</dd></div>}
       </dl>
-      {receipt && <img className="rcp" src={receipt} alt="To'lov cheki" />}
+      {receipt && <img className="rcp" src={receipt} alt="Тўлов чеки" />}
       <div className="acts">
-        {o.has_receipt && !receipt && <button className="btn soft sm" onClick={() => api<Blob>(`admin/receipt/${o.id}`, { blob: true }).then((b) => setReceipt(URL.createObjectURL(b)), (e) => toast(adminErr(e)))}>Chekni ko'rish</button>}
-        {o.status === 'new' && <button className="btn sm" onClick={() => move(o, 'accepted')}>Qabul qilish</button>}
-        {o.status === 'accepted' && <button className="btn sm" onClick={() => move(o, 'done')}>Yetkazildi</button>}
-        {(o.status === 'new' || o.status === 'accepted') && <button className="btn soft sm bad" onClick={() => move(o, 'cancelled')}>Bekor qilish</button>}
+        {o.has_receipt && !receipt && <button className="btn soft sm" onClick={() => api<Blob>(`admin/receipt/${o.id}`, { blob: true }).then((b) => setReceipt(URL.createObjectURL(b)), (e) => toast(adminErr(e)))}>Чекни кўриш</button>}
+        {o.status === 'new' && <button className="btn sm" onClick={() => move(o, 'accepted')}>Қабул қилиш</button>}
+        {o.status === 'accepted' && <button className="btn sm" onClick={() => move(o, 'done')}>Етказилди</button>}
+        {(o.status === 'new' || o.status === 'accepted') && <button className="btn soft sm bad" onClick={() => move(o, 'cancelled')}>Бекор қилиш</button>}
       </div>
     </article>
   )
@@ -117,25 +117,25 @@ function Products() {
   return (
     <>
       <div className="pad tools">
-        <button className="btn" onClick={() => push({ t: 'edit', p: null })}><Icon n="plus" size={20} />Mahsulot qo'shish</button>
-        <div className="search"><Icon n="search" size={20} /><input type="search" placeholder="Nomi yoki artikuli" aria-label="Mahsulot qidirish" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
+        <button className="btn" onClick={() => push({ t: 'edit', p: null })}><Icon n="plus" size={20} />Маҳсулот қўшиш</button>
+        <div className="search"><Icon n="search" size={20} /><input type="search" placeholder="Номи ёки артикули" aria-label="Маҳсулот қидириш" value={query} onChange={(e) => setQuery(e.target.value)} /></div>
         {items?.some((p) => p.is_sample) && (
           <button className="link bad" onClick={async () => {
-            if (!(await confirmAsk("Barcha namunaviy mahsulotlar o'chirilsinmi? O'zingiz qo'shgan yoki tahrirlaganlaringiz qoladi."))) return
-            try { await api('admin/samples', { method: 'DELETE' }); toast("Namunalar o'chirildi"); bump() } catch (e) { toast(adminErr(e)) }
-          }}><Icon n="trash" size={18} />Namunalarni o'chirish</button>
+            if (!(await confirmAsk("Барча намунавий маҳсулотлар ўчирилсинми? Ўзингиз қўшган ёки таҳрирлаганларингиз қолади."))) return
+            try { await api('admin/samples', { method: 'DELETE' }); toast("Намуналар ўчирилди"); bump() } catch (e) { toast(adminErr(e)) }
+          }}><Icon n="trash" size={18} />Намуналарни ўчириш</button>
         )}
       </div>
-      {err ? <Empty title={err} action="Qayta urinish" onAction={() => load()} />
+      {err ? <Empty title={err} action="Қайта уриниш" onAction={() => load()} />
         : !items ? <div className="pad" aria-busy><div className="sk w3" /></div>
-        : !items.length ? <Empty title="Mahsulot topilmadi" hint="Yuqoridagi tugma orqali yangi mahsulot qo'shing." />
+        : !items.length ? <Empty title="Маҳсулот топилмади" hint="Юқоридаги тугма орқали янги маҳсулот қўшинг." />
         : <ul className="lines">{items.map((p) => (
             <li key={p.id}><button className="edit" onClick={() => push({ t: 'edit', p })}>
               <span className="pic"><Photo key={p.images[0]} p={p} /></span>
-              <span><span className="nm">{p.name_uz}</span><small>{p.is_sample ? 'Namuna' : p.sku}{!p.in_stock && " · sotuvda yo'q"}</small><b>{price(p.price, 'uz')}</b></span>
+              <span><span className="nm">{p.name_uz}</span><small>{p.is_sample ? 'Намуна' : p.sku}{!p.in_stock && " · сотувда йўқ"}</small><b>{price(p.price)}</b></span>
               <Icon n="next" size={18} />
             </button></li>))}</ul>}
-      {next !== null && <div className="pad"><button className="btn soft" onClick={() => load(next)}>Yana ko'rsatish</button></div>}
+      {next !== null && <div className="pad"><button className="btn soft" onClick={() => load(next)}>Яна кўрсатиш</button></div>}
     </>
   )
 }
@@ -152,25 +152,25 @@ function SettingsForm() {
     const d = f.delivery_price.replace(/\s/g, '')
     try {
       setSettings(await api<Settings>('admin/settings', { method: 'PUT', json: { ...f, delivery_price: d ? Number(d) : null } }))
-      haptic.ok(); toast('Saqlandi')
+      haptic.ok(); toast('Сақланди')
     } catch (x) { haptic.fail(); setErr(adminErr(x)) }
     setBusy(false)
   }
   return (
     <>
       <form className="pad form" onSubmit={submit}>
-        <h2>Do'kon</h2>
-        <Field label="Do'kon nomi" maxLength={60} value={f.shop_name} onChange={set('shop_name')} />
-        <Field label="Telefon" type="tel" maxLength={30} placeholder="+996 555 12 34 56" value={f.phone} onChange={set('phone')} />
-        <Field label="Telegram" hint="mijozlar yozishi uchun" maxLength={40} placeholder="@dokonim" value={f.telegram} onChange={set('telegram')} />
-        <Field label="Yetkazish hududi" maxLength={60} placeholder="O'sh shahri" value={f.city} onChange={set('city')} />
-        <Field label="Ish vaqti" maxLength={60} placeholder="Har kuni 9:00–19:00" value={f.hours} onChange={set('hours')} />
-        <Field label="Yetkazish narxi, som" hint="bo'sh: kelishiladi, 0: bepul" inputMode="numeric" value={f.delivery_price} onChange={set('delivery_price')} />
-        <h2>Pul o'tkazmasi</h2>
-        <Field label="Karta yoki telefon raqami" hint="bo'sh bo'lsa, faqat naqd" inputMode="numeric" maxLength={25} placeholder="+996 555 12 34 56" value={f.card_number} onChange={set('card_number')} />
-        <Field label="Bank va qabul qiluvchi" maxLength={60} placeholder="MBank, Ali V." value={f.card_holder} onChange={set('card_holder')} />
+        <h2>Дўкон</h2>
+        <Field label="Дўкон номи" maxLength={60} value={f.shop_name} onChange={set('shop_name')} />
+        <Field label="Телефон" type="tel" maxLength={30} placeholder="+996 555 12 34 56" value={f.phone} onChange={set('phone')} />
+        <Field label="Телеграм" hint="мижозлар ёзиши учун" maxLength={40} placeholder="@dokonim" value={f.telegram} onChange={set('telegram')} />
+        <Field label="Етказиш ҳудуди" maxLength={60} placeholder="Ўш шаҳри" value={f.city} onChange={set('city')} />
+        <Field label="Иш вақти" maxLength={60} placeholder="Ҳар куни 9:00–19:00" value={f.hours} onChange={set('hours')} />
+        <Field label="Етказиш нархи, сом" hint="бўш: келишилади, 0: бепул" inputMode="numeric" value={f.delivery_price} onChange={set('delivery_price')} />
+        <h2>Пул ўтказмаси</h2>
+        <Field label="Карта ёки телефон рақами" hint="бўш бўлса, фақат нақд" inputMode="numeric" maxLength={25} placeholder="+996 555 12 34 56" value={f.card_number} onChange={set('card_number')} />
+        <Field label="Банк ва қабул қилувчи" maxLength={60} placeholder="MBank, Ali V." value={f.card_holder} onChange={set('card_holder')} />
         {err && <p className="ferr" role="alert">{err}</p>}
-        <button className="btn" disabled={busy}>{busy ? 'Saqlanmoqda…' : 'Saqlash'}</button>
+        <button className="btn" disabled={busy}>{busy ? 'Сақланмоқда…' : 'Сақлаш'}</button>
       </form>
       <Cars />
     </>
@@ -189,24 +189,24 @@ function Cars() {
     try {
       const c = await api<CarModel>('admin/cars', { json: { ...f, year_from: Number(f.year_from), year_to: f.year_to ? Number(f.year_to) : null } })
       setCars([...cars, c].sort((a, b) => `${a.brand} ${a.model}`.localeCompare(`${b.brand} ${b.model}`)))
-      setF({ ...empty, brand: f.brand }); toast("Qo'shildi")
+      setF({ ...empty, brand: f.brand }); toast("Қўшилди")
     } catch (x) { setErr(adminErr(x)) }
   }
   async function del(c: CarModel) {
-    if (!(await confirmAsk(`${c.brand} ${c.model} ro'yxatdan o'chirilsinmi?`))) return
+    if (!(await confirmAsk(`${c.brand} ${c.model} рўйхатдан ўчирилсинми?`))) return
     try { await api(`admin/cars/${c.id}`, { method: 'DELETE' }); setCars(cars.filter((x) => x.id !== c.id)) } catch (x) { toast(adminErr(x)) }
   }
   return (
     <>
       <form className="pad form" onSubmit={add}>
-        <h2>Mashina modellari</h2>
-        <div className="two"><Field label="Marka" maxLength={40} placeholder="Chevrolet" value={f.brand} onChange={set('brand')} /><Field label="Model" maxLength={40} placeholder="Cobalt" value={f.model} onChange={set('model')} /></div>
-        <div className="two"><Field label="Yildan" inputMode="numeric" maxLength={4} placeholder="2013" value={f.year_from} onChange={set('year_from')} /><Field label="Yilgacha" hint="ixtiyoriy" inputMode="numeric" maxLength={4} value={f.year_to} onChange={set('year_to')} /></div>
+        <h2>Машина моделлари</h2>
+        <div className="two"><Field label="Марка" maxLength={40} placeholder="Chevrolet" value={f.brand} onChange={set('brand')} /><Field label="Модель" maxLength={40} placeholder="Cobalt" value={f.model} onChange={set('model')} /></div>
+        <div className="two"><Field label="Йилдан" inputMode="numeric" maxLength={4} placeholder="2013" value={f.year_from} onChange={set('year_from')} /><Field label="Йилгача" hint="ихтиёрий" inputMode="numeric" maxLength={4} value={f.year_to} onChange={set('year_to')} /></div>
         {err && <p className="ferr" role="alert">{err}</p>}
-        <button className="btn soft">Model qo'shish</button>
+        <button className="btn soft">Модель қўшиш</button>
       </form>
       <ul className="fitlist inset">{cars.map((c) => (
-        <li key={c.id}><span>{c.brand} {c.model}</span><small>{c.year_from}–{c.year_to ?? ''}</small><button className="ib" onClick={() => del(c)} aria-label={`${c.brand} ${c.model} ni o'chirish`}><Icon n="trash" size={18} /></button></li>
+        <li key={c.id}><span>{c.brand} {c.model}</span><small>{c.year_from}–{c.year_to ?? ''}</small><button className="ib" onClick={() => del(c)} aria-label={`${c.brand} ${c.model} ни ўчириш`}><Icon n="trash" size={18} /></button></li>
       ))}</ul>
     </>
   )

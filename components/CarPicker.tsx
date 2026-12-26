@@ -1,5 +1,6 @@
 'use client'
 import { useState } from 'react'
+import { carKey } from '@/lib/translit'
 import type { CarModel } from '@/lib/types'
 import { useApp } from './ctx'
 import { Icon } from './icons'
@@ -25,8 +26,8 @@ export function CarPicker() {
     )
   }
 
-  const s = query.trim().toLowerCase()
-  const list = cars.filter((c) => `${c.brand} ${c.model}`.toLowerCase().includes(s))
+  const s = carKey(query)
+  const list = cars.filter((c) => carKey(`${c.brand} ${c.model}`).includes(s))
   const brands = [...new Set(list.map((c) => c.brand))]
   return (
     <>

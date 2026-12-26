@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, ClientError } from '@/lib/api'
-import { dict } from '@/lib/i18n'
+import { dict, LANGS } from '@/lib/i18n'
 import { haptic, initTelegram, tg } from '@/lib/tg'
 import type { Bootstrap, Category, Lang, Me } from '@/lib/types'
 import { Admin } from './Admin'
@@ -45,7 +45,7 @@ export function App() {
   useEffect(() => {
     initTelegram()
     const code = tg()?.initDataUnsafe.user?.language_code ?? navigator.language
-    setLangState(load<Lang>('lang', code.startsWith('ru') ? 'ru' : 'uz'))
+    setLangState(load<Lang>('lang', code.startsWith('ru') ? 'ru' : code.startsWith('ky') ? 'ky' : 'uz'))
     setCarState(load('car', null))
     setCart(load('cart', {}))
     setBooted(true)
@@ -57,7 +57,7 @@ export function App() {
     return () => w?.offEvent('themeChanged', theme)
   }, [fetchData, reloadMe])
 
-  useEffect(() => { document.documentElement.lang = lang }, [lang])
+  useEffect(() => { document.documentElement.lang = LANGS.find((l) => l.id === lang)!.html }, [lang])
   useEffect(() => { if (booted) save('cart', cart) }, [cart, booted])
   useEffect(() => {
     if (!toastMsg) return

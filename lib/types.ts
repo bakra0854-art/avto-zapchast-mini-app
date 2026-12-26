@@ -1,4 +1,4 @@
-export type Lang = 'uz' | 'ru'
+export type Lang = 'uz' | 'ru' | 'ky'
 export const CATEGORIES = ['engine', 'brakes', 'suspension', 'electric', 'filters', 'oils', 'body', 'tires'] as const
 export type Category = (typeof CATEGORIES)[number]
 
@@ -9,8 +9,10 @@ export type Product = {
   category: Category
   name_uz: string
   name_ru: string
+  name_ky: string
   desc_uz: string
   desc_ru: string
+  desc_ky: string
   maker: string
   sku: string
   price: number

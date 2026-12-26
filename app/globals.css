@@ -48,11 +48,9 @@ svg { display: block; flex: none; }
 .bar h1 { flex: 1; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
 .bar .ib:first-child { margin-left: -12px; }
 .ib { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--mute); flex: none; }
-.lang { display: flex; height: 44px; align-items: center; font-size: 13px; font-weight: 650; flex: none; }
-.lang span { padding: 6px 9px; background: var(--fill); color: var(--mute); }
-.lang span:first-child { border-radius: 9px 0 0 9px; }
-.lang span:last-child { border-radius: 0 9px 9px 0; }
-.lang [data-on=true] { background: var(--ink); color: var(--card); }
+.lang { display: flex; flex: none; margin-right: -6px; }
+.lang button { display: grid; place-items: center; min-width: 40px; height: 44px; border-radius: 10px; color: var(--mute); font-size: 14px; font-weight: 600; }
+.lang [aria-pressed=true] { color: var(--acc); font-weight: 750; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 .sticky { position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 8px 0; }
 .search { display: flex; align-items: center; gap: 8px; height: 46px; margin: 0 16px; padding-left: 14px; border-radius: var(--r); background: var(--card); color: var(--mute); }

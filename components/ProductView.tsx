@@ -10,7 +10,7 @@ export function ProductView({ p }: { p: Product }) {
   const { t, lang, car, cars, carName, push, cart, setQty, goTab } = useApp()
   const [at, setAt] = useState(0)
   const ok = fitsCar(p, car)
-  const desc = (lang === 'ru' && p.desc_ru) || p.desc_uz
+  const desc = p[`desc_${lang}`] || p.desc_uz
   const n = Math.max(1, p.images.length)
   return (
     <>
@@ -22,7 +22,7 @@ export function ProductView({ p }: { p: Product }) {
 
       <div className="pad">
         <h2 className="ptitle">{pname(p, lang)}</h2>
-        <p className="pprice">{price(p.price, lang)}</p>
+        <p className="pprice">{price(p.price)}</p>
 
         {ok === null ? (
           <button className="fit ask" onClick={() => push({ t: 'car' })}><Icon n="car" /><span>{t.checkFit}</span><Icon n="next" size={18} /></button>

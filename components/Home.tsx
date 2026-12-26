@@ -1,7 +1,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '@/lib/api'
-import { CAT_NAMES, price } from '@/lib/i18n'
+import { CAT_NAMES, LANGS, price } from '@/lib/i18n'
 import { CATEGORIES, type Category, type Product } from '@/lib/types'
 import { pname, useApp } from './ctx'
 import { Art, Icon } from './icons'
@@ -63,9 +63,9 @@ export function Home({ cat, setCat }: { cat: Category | null; setCat(c: Category
     <>
       <header className="top">
         <h1>{settings.shop_name}</h1>
-        <button className="lang" onClick={() => setLang(lang === 'uz' ? 'ru' : 'uz')} aria-label={`${t.language}: ${lang === 'uz' ? "O'zbekcha" : 'Русский'}`}>
-          <span data-on={lang === 'uz'}>UZ</span><span data-on={lang === 'ru'}>RU</span>
-        </button>
+        <div className="lang" role="group" aria-label={t.language}>
+          {LANGS.map((l) => <button key={l.id} lang={l.html} aria-label={l.name} aria-pressed={l.id === lang} onClick={() => setLang(l.id)}>{l.short}</button>)}
+        </div>
       </header>
 
       <div className="sticky">
@@ -135,7 +135,7 @@ function Card({ p }: { p: Product }) {
         <span className="pic"><Photo p={p} /></span>
         <span className="nm">{pname(p, lang)}</span>
         {p.maker && <small>{p.maker}</small>}
-        <b>{price(p.price, lang)}</b>
+        <b>{price(p.price)}</b>
       </button>
       {!p.in_stock ? <span className="outs">{t.out}</span>
         : cart[p.id] ? <Stepper id={p.id} />

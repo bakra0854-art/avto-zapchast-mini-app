@@ -136,7 +136,7 @@ export function Done({ o }: { o: PlacedOrder }) {
           <button className="btn soft sm" onClick={async () => {
             try { await navigator.clipboard.writeText(card); toast(t.copied) } catch { toast(card) }
           }}><Icon n="copy" size={18} />{t.copy}</button>
-          <dl className="totals flat"><div className="sum"><dt>{t.total}</dt><dd>{price(o.total, lang)}</dd></div></dl>
+          <dl className="totals flat"><div className="sum"><dt>{t.total}</dt><dd>{price(o.total)}</dd></div></dl>
           {o.delivery === null && <p className="muted">{t.deliveryExtra}</p>}
           {state === 'sent'
             ? <p className="fit yes"><Icon n="check" /><span>{t.receiptSent}</span></p>
@@ -148,7 +148,7 @@ export function Done({ o }: { o: PlacedOrder }) {
                 </label>
               </>}
         </section>
-      ) : <dl className="totals"><div className="sum"><dt>{t.total}</dt><dd>{price(o.total, lang)}</dd></div>{o.delivery === null && <p className="muted">{t.deliveryExtra}</p>}</dl>}
+      ) : <dl className="totals"><div className="sum"><dt>{t.total}</dt><dd>{price(o.total)}</dd></div>{o.delivery === null && <p className="muted">{t.deliveryExtra}</p>}</dl>}
       <div className="pad"><button className="btn soft" onClick={() => goTab('shop')}>{t.continueShopping}</button></div>
     </>
   )

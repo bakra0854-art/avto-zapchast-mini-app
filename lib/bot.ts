@@ -3,7 +3,7 @@ import { q } from './db'
 import type { Order } from './types'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const sum = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} som`
+const sum = (n: number) => `${String(n).replace(/\B(?=(\d{3})+$)/g, ' ')} сом`
 
 async function call(method: string, payload: BodyInit, headers?: HeadersInit) {
   try {
@@ -23,19 +23,19 @@ export async function notifyOrder(id: number) {
   if (!o) return
   const items = o.items.map((i) => `• ${esc(i.name)}${i.sku ? ` (${esc(i.sku)})` : ''}: ${i.qty} × ${sum(i.price)}`)
   const shown = items.slice(0, 25)
-  if (items.length > 25) shown.push(`… yana ${items.length - 25} xil mahsulot (ilovada ko'ring)`)
+  if (items.length > 25) shown.push(`… яна ${items.length - 25} хил маҳсулот (иловада кўринг)`)
   const text = [
-    `<b>Yangi buyurtma №${o.id}</b>`, '',
+    `<b>Янги буюртма №${o.id}</b>`, '',
     ...shown, '',
-    `Yetkazish: ${o.delivery === null ? 'kelishiladi' : o.delivery ? sum(o.delivery) : 'bepul'}`,
-    `<b>Jami: ${sum(o.total)}</b>`,
-    `To'lov: ${o.payment === 'cash' ? 'naqd' : "pul o'tkazmasi"}`, '',
-    `Mijoz: ${esc(o.customer_name)}${o.username ? ` (@${esc(o.username)})` : ''}`,
-    `Telefon: ${esc(o.phone)}`,
-    `Manzil: ${esc(o.address)}`,
-    ...(o.lat !== null ? [`<a href="https://maps.google.com/?q=${o.lat},${o.lng}">Xaritada ochish</a>`] : []),
-    ...(o.car ? [`Mashina: ${esc(o.car)}`] : []),
-    ...(o.comment ? [`Izoh: ${esc(o.comment)}`] : []),
+    `Етказиш: ${o.delivery === null ? 'келишилади' : o.delivery ? sum(o.delivery) : 'бепул'}`,
+    `<b>Жами: ${sum(o.total)}</b>`,
+    `Тўлов: ${o.payment === 'cash' ? 'нақд' : "пул ўтказмаси"}`, '',
+    `Мижоз: ${esc(o.customer_name)}${o.username ? ` (@${esc(o.username)})` : ''}`,
+    `Телефон: ${esc(o.phone)}`,
+    `Манзил: ${esc(o.address)}`,
+    ...(o.lat !== null ? [`<a href="https://maps.google.com/?q=${o.lat},${o.lng}">Харитада очиш</a>`] : []),
+    ...(o.car ? [`Машина: ${esc(o.car)}`] : []),
+    ...(o.comment ? [`Изоҳ: ${esc(o.comment)}`] : []),
   ].join('\n')
   await Promise.all(adminIds().map((chat_id) =>
     call('sendMessage', JSON.stringify({ chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }),
@@ -46,7 +46,7 @@ export async function notifyReceipt(orderId: number, image: { data: Buffer; mime
   await Promise.all(adminIds().map((chat) => {
     const f = new FormData()
     f.set('chat_id', chat)
-    f.set('caption', `№${orderId} buyurtma uchun to'lov cheki`)
+    f.set('caption', `№${orderId} буюртма учун тўлов чеки`)
     f.set('photo', new Blob([new Uint8Array(image.data)], { type: image.mime }), 'chek.jpg')
     return call('sendPhoto', f)
   }))

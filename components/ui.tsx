@@ -72,9 +72,9 @@ export function Totals({ subtotal }: { subtotal: number }) {
   const { settings: { delivery_price: d }, t, lang } = useApp()
   return (
     <dl className="totals">
-      <div><dt>{t.goods}</dt><dd>{price(subtotal, lang)}</dd></div>
-      <div><dt>{t.delivery}</dt><dd>{d === null ? t.negotiable : d ? price(d, lang) : t.free}</dd></div>
-      <div className="sum"><dt>{t.total}</dt><dd>{price(subtotal + (d ?? 0), lang)}</dd></div>
+      <div><dt>{t.goods}</dt><dd>{price(subtotal)}</dd></div>
+      <div><dt>{t.delivery}</dt><dd>{d === null ? t.negotiable : d ? price(d) : t.free}</dd></div>
+      <div className="sum"><dt>{t.total}</dt><dd>{price(subtotal + (d ?? 0))}</dd></div>
     </dl>
   )
 }

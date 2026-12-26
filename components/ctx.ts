@@ -40,4 +40,4 @@ export type Ctx = {
 }
 export const AppCtx = createContext<Ctx>(null as never)
 export const useApp = () => useContext(AppCtx)
-export const pname = (p: Pick<Product, 'name_uz' | 'name_ru'>, l: Lang) => (l === 'ru' && p.name_ru) || p.name_uz
+export const pname = (p: Pick<Product, 'name_uz' | 'name_ru' | 'name_ky'>, l: Lang) => p[`name_${l}`] || p.name_uz

@@ -3,13 +3,13 @@ import { ApiError, UUID, int, optInt, str } from './http'
 import { q } from './db'
 import { CATEGORIES, type Product, type Settings } from './types'
 
-export const PRODUCT_COLS = `p.id, p.category, p.name_uz, p.name_ru, p.desc_uz, p.desc_ru, p.maker, p.sku,
+export const PRODUCT_COLS = `p.id, p.category, p.name_uz, p.name_ru, p.name_ky, p.desc_uz, p.desc_ru, p.desc_ky, p.maker, p.sku,
   p.price::float8 AS price, p.in_stock, p.universal, p.images, p.is_sample,
   COALESCE((SELECT json_agg(json_build_object('model_id', f.model_id, 'year_from', f.year_from, 'year_to', f.year_to))
     FROM product_cars f WHERE f.product_id = p.id), '[]') AS fits`
 
 const DEFAULTS: Settings = {
-  shop_name: 'Avto Zapchast', phone: '', telegram: '', city: '', hours: '',
+  shop_name: 'Авто Запчаст', phone: '', telegram: '', city: '', hours: '',
   card_number: '', card_holder: '', delivery_price: null,
 }
 export async function getSettings(): Promise<Settings> {
@@ -25,10 +25,11 @@ export async function saveProduct(c: PoolClient, b: Record<string, unknown>, id:
   const fits = !universal && Array.isArray(b.fits) ? (b.fits as Record<string, unknown>[]) : []
   if (!universal && !fits.length) throw new ApiError(400, 'required_fits')
   const vals = [
-    b.category, str(b.name_uz, 150, 'name'), str(b.name_ru, 150), str(b.desc_uz, 2000), str(b.desc_ru, 2000),
+    b.category, str(b.name_uz, 150, 'name'), str(b.name_ru, 150), str(b.name_ky, 150),
+    str(b.desc_uz, 2000), str(b.desc_ru, 2000), str(b.desc_ky, 2000),
     str(b.maker, 80), str(b.sku, 80), int(b.price, 1, 10_000_000_000, 'price'), b.in_stock !== false, universal, images,
   ]
-  const cols = ['category', 'name_uz', 'name_ru', 'desc_uz', 'desc_ru', 'maker', 'sku', 'price', 'in_stock', 'universal', 'images']
+  const cols = ['category', 'name_uz', 'name_ru', 'name_ky', 'desc_uz', 'desc_ru', 'desc_ky', 'maker', 'sku', 'price', 'in_stock', 'universal', 'images']
   if (id === null) {
     const r = await c.query(
       `INSERT INTO products (${cols.join(',')}) VALUES (${cols.map((_, i) => `$${i + 1}`).join(',')}) RETURNING id`, vals)
