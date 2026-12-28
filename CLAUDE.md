@@ -24,6 +24,12 @@ O'zgaruvchi almashtirilsa, yangi qiymat faqat qayta deploydan keyin ishlaydi. Ma
 
 ## Deploy tartibi
 
+Server va baza Frankfurtda (`fra1`, `vercel.json`): O'shga yaqin va bir-biriga yonma-yon bo'lishi kerak.
+
+**GitHub orqali (token kerak emas):** egasi repozitoriyni vercel.com/new da ulagan bo'lsa, asosiy branchga har bir push production'ga o'zi chiqadi. Pushdan oldin `npm run build` xatosiz o'tsin. O'zgaruvchi almashtirilgandan keyin Vercel'da Deployments → ⋯ → Redeploy.
+
+**CLI orqali (Vercel tokeni bo'lsa):**
+
 1. `npm ci && npm run build` xatosiz o'tsin.
 2. Loyiha ulanmagan bo'lsa: `npx vercel link --yes --project avto-zapchast-mini-app --token "$VERCEL_TOKEN"`
 3. Production: `npx vercel deploy --prod --yes --token "$VERCEL_TOKEN"`
