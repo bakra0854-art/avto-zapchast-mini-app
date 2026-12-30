@@ -28,7 +28,7 @@ O'zgaruvchi almashtirilsa, yangi qiymat faqat qayta deploydan keyin ishlaydi. Ma
 
 Server va baza Frankfurtda (`fra1`, `vercel.json`): O'shga yaqin va bir-biriga yonma-yon bo'lishi kerak.
 
-**GitHub orqali (token kerak emas):** egasi repozitoriyni vercel.com/new da ulagan bo'lsa, asosiy branchga har bir push production'ga o'zi chiqadi. Pushdan oldin `npm run build` xatosiz o'tsin. O'zgaruvchi almashtirilgandan keyin Vercel'da Deployments → ⋯ → Redeploy; egasi uchun qiyin bo'lsa, navbatdagi push ham yangi qiymatni oladi. Token ulanganini tekshirish: `/api/me` ga soxta `Authorization: tma x` yuborilsa, 401 token borligini, 503 yo'qligini bildiradi.
+**GitHub orqali (token kerak emas):** egasi repozitoriyni vercel.com/new da ulagan bo'lsa, asosiy branchga har bir push production'ga o'zi chiqadi. Pushdan oldin `npm run build` xatosiz o'tsin. O'zgaruvchi almashtirilgandan keyin Vercel'da Deployments → ⋯ → Redeploy; egasi uchun qiyin bo'lsa, navbatdagi push ham yangi qiymatni oladi. Sozlamalar holati: `/api/health` (faqat ha/yo'q qaytaradi, maxfiy qiymat ko'rsatmaydi).
 
 **CLI orqali (Vercel tokeni bo'lsa):**
 
